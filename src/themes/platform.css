@@ -1,0 +1,128 @@
+/* Platform defaults. Each game theme overrides only the tokens it needs by
+   scoping to [data-game-theme="<id>"], so component styles never hardcode a
+   game's colors. */
+
+:root {
+	--pf-bg-base: #0a0c10;
+	--pf-bg-1: #11141a;
+	--pf-bg-2: #161a22;
+	--pf-bg-3: #1d222c;
+	--pf-bg-4: #252a35;
+
+	--pf-border: #252a35;
+	--pf-border-strong: #353b47;
+
+	--pf-text-strong: #f1f3f7;
+	--pf-text: #d6dae3;
+	--pf-text-muted: #8b94a3;
+	--pf-text-dim: #5a6271;
+
+	--pf-success: #6ea88f;
+	--pf-warn: #c9a35a;
+	--pf-danger: #c06868;
+
+	--pf-font-sans: "Geist Variable", system-ui, -apple-system, sans-serif;
+	--pf-font-display: "Geist Variable", system-ui, -apple-system, sans-serif;
+
+	--pf-text-xs: 12px;
+	--pf-text-sm: 14px;
+	--pf-text-base: 16px;
+	--pf-text-md: 18px;
+	--pf-text-lg: 20px;
+	--pf-text-xl: 24px;
+	--pf-text-2xl: 32px;
+	--pf-text-3xl: clamp(40px, 7vw, 76px);
+
+	--pf-leading-tight: 1.15;
+	--pf-leading-normal: 1.5;
+	--pf-leading-relaxed: 1.65;
+
+	--pf-tracking-wide: 0.06em;
+	--pf-tracking-wider: 0.14em;
+	--pf-tracking-widest: 0.26em;
+
+	--pf-space-1: 4px;
+	--pf-space-2: 8px;
+	--pf-space-3: 12px;
+	--pf-space-4: 16px;
+	--pf-space-5: 24px;
+	--pf-space-6: 32px;
+	--pf-space-7: 48px;
+	--pf-space-8: 64px;
+	--pf-space-9: 96px;
+
+	--pf-content-max: 920px;
+	--pf-content-pad: clamp(16px, 4vw, 32px);
+
+	--pf-radius-sm: 3px;
+	--pf-radius: 6px;
+	--pf-radius-lg: 10px;
+
+	--pf-ease: cubic-bezier(0.4, 0, 0.2, 1);
+	--pf-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--pf-duration-1: 120ms;
+	--pf-duration-2: 220ms;
+	--pf-duration-3: 450ms;
+
+	--game-accent: #6e89b6;
+	--game-accent-soft: #38465f;
+	--game-accent-strong: var(--pf-text-strong);
+	--game-accent-glow: rgba(110, 137, 182, 0.2);
+
+	--game-display-font: var(--pf-font-display);
+	--game-body-font: var(--pf-font-sans);
+
+	--game-hero-halo-core: rgba(110, 137, 182, 0.35);
+	--game-hero-halo-mid: rgba(110, 137, 182, 0.1);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 16px;
+}
+
+body {
+	background: var(--pf-bg-base);
+	color: var(--pf-text);
+	font-family: var(--pf-font-sans);
+	font-size: var(--pf-text-base);
+	line-height: var(--pf-leading-normal);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+:focus-visible {
+	outline: 2px solid var(--game-accent);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* Users who ask for less motion still get every state change, only without
+   the travel. The override must beat any component level animation. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 1ms !important;
+		scroll-behavior: auto !important;
+	}
+}

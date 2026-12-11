@@ -1,0 +1,953 @@
+/* Theme agnostic component styles: every color and font comes from tokens. */
+
+.guide-page {
+	position: relative;
+	min-height: 100vh;
+	background: var(--pf-bg-1);
+	color: var(--pf-text);
+	font-family: var(--game-body-font);
+	font-size: var(--pf-text-md);
+}
+
+.guide-content {
+	position: relative;
+	max-width: var(--pf-content-max);
+	margin: 0 auto;
+	padding: 0 var(--pf-content-pad) var(--pf-space-9);
+}
+
+.site-mark {
+	position: absolute;
+	top: var(--pf-space-5);
+	left: var(--pf-content-pad);
+	z-index: 3;
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-sm);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-widest);
+	text-transform: uppercase;
+	color: var(--pf-text-muted);
+}
+
+.text-button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--pf-space-2);
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-xs);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wider);
+	text-transform: uppercase;
+	color: var(--game-accent);
+	background: transparent;
+	border: 1px solid var(--game-accent-soft);
+	border-radius: var(--pf-radius-sm);
+	padding: 6px 12px;
+	cursor: pointer;
+	transition:
+		background var(--pf-duration-2) var(--pf-ease),
+		border-color var(--pf-duration-2) var(--pf-ease);
+}
+
+.text-button:hover:not(:disabled) {
+	background: var(--pf-bg-3);
+	border-color: var(--game-accent);
+}
+
+.text-button:disabled {
+	cursor: not-allowed;
+	opacity: 0.4;
+}
+
+.guide-hero {
+	position: relative;
+	display: grid;
+	align-items: end;
+	min-height: clamp(440px, 66vh, 660px);
+	overflow: hidden;
+	isolation: isolate;
+	background: var(--pf-bg-base);
+}
+
+.guide-hero::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0 0;
+	height: 45%;
+	background: linear-gradient(180deg, transparent, var(--pf-bg-1));
+	z-index: -1;
+	pointer-events: none;
+}
+
+.guide-hero__halo {
+	position: absolute;
+	left: 50%;
+	top: 34%;
+	width: min(130vw, 900px);
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		var(--game-hero-halo-core) 0%,
+		var(--game-hero-halo-mid) 30%,
+		transparent 64%
+	);
+	z-index: -3;
+	animation: halo-breathe 9s var(--pf-ease) infinite alternate;
+}
+
+.guide-hero__rings {
+	position: absolute;
+	left: 50%;
+	top: 34%;
+	width: min(92vw, 560px);
+	translate: -50% -50%;
+	fill: none;
+	stroke: var(--game-accent);
+	stroke-width: 0.8;
+	opacity: 0.45;
+	z-index: -2;
+}
+
+.guide-hero__ring {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.guide-hero__ring--outer {
+	animation: ring-turn 180s linear infinite;
+}
+
+.guide-hero__ring--inner {
+	animation: ring-turn 120s linear infinite reverse;
+}
+
+.guide-hero__embers {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.guide-hero__embers span {
+	position: absolute;
+	bottom: -12px;
+	left: var(--ember-left);
+	width: var(--ember-size);
+	height: var(--ember-size);
+	border-radius: 50%;
+	background: var(--game-accent-strong);
+	box-shadow: 0 0 8px 1px var(--game-accent);
+	opacity: 0;
+	animation: ember-rise var(--ember-duration) linear var(--ember-delay) infinite;
+}
+
+.guide-hero__content {
+	position: relative;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: var(--pf-space-9) var(--pf-content-pad) var(--pf-space-7);
+	text-align: center;
+}
+
+.guide-hero__content > * {
+	animation: hero-rise 1100ms var(--pf-ease-out) both;
+}
+
+.guide-hero__content > :nth-child(2) {
+	animation-delay: 120ms;
+}
+
+.guide-hero__content > :nth-child(3) {
+	animation-delay: 260ms;
+}
+
+.guide-hero__content > :nth-child(4) {
+	animation-delay: 400ms;
+}
+
+.guide-hero__eyebrow {
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-sm);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-widest);
+	text-transform: uppercase;
+	color: var(--game-accent);
+	margin-bottom: var(--pf-space-3);
+}
+
+.guide-hero__title {
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-3xl);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wide);
+	line-height: var(--pf-leading-tight);
+	color: var(--game-accent-strong);
+	text-shadow: 0 2px 24px rgba(0, 0, 0, 0.8);
+	margin-bottom: var(--pf-space-3);
+}
+
+.guide-hero__title em {
+	font-style: normal;
+	color: var(--game-accent);
+	text-shadow:
+		0 0 28px var(--game-accent-glow),
+		0 2px 24px rgba(0, 0, 0, 0.8);
+}
+
+.guide-hero__subtitle {
+	font-size: clamp(18px, 2.4vw, 22px);
+	font-style: italic;
+	color: var(--pf-text-strong);
+	margin-bottom: var(--pf-space-4);
+}
+
+.guide-hero__summary {
+	max-width: 580px;
+	margin: 0 auto;
+	font-size: var(--pf-text-md);
+	line-height: var(--pf-leading-relaxed);
+	color: var(--pf-text-muted);
+}
+
+.progress-header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	margin: 0 calc(var(--pf-content-pad) * -1);
+	padding: var(--pf-space-3) var(--pf-content-pad);
+	background: color-mix(in srgb, var(--pf-bg-1) 88%, transparent);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--pf-border);
+}
+
+.progress-header__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--pf-space-4);
+	margin-bottom: var(--pf-space-2);
+}
+
+.progress-header__summary {
+	display: flex;
+	align-items: baseline;
+	gap: var(--pf-space-3);
+	flex-shrink: 0;
+	font-family: var(--game-display-font);
+}
+
+.progress-header__label {
+	font-size: var(--pf-text-xs);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-widest);
+	text-transform: uppercase;
+	color: var(--pf-text-muted);
+}
+
+.progress-header__count {
+	font-size: var(--pf-text-md);
+	font-weight: 600;
+	color: var(--game-accent-strong);
+	font-variant-numeric: tabular-nums;
+}
+
+.progress-header__next {
+	display: flex;
+	align-items: center;
+	gap: var(--pf-space-2);
+	min-width: 0;
+	max-width: min(520px, 70%);
+	padding: 6px 12px;
+	background: var(--pf-bg-2);
+	border: 1px solid var(--game-accent-soft);
+	border-radius: var(--pf-radius-sm);
+	cursor: pointer;
+	color: var(--pf-text);
+	transition:
+		border-color var(--pf-duration-2) var(--pf-ease),
+		background var(--pf-duration-2) var(--pf-ease);
+}
+
+.progress-header__next:hover {
+	background: var(--pf-bg-3);
+	border-color: var(--game-accent);
+}
+
+.progress-header__next svg {
+	flex-shrink: 0;
+	color: var(--game-accent);
+}
+
+.progress-header__next-label {
+	flex-shrink: 0;
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-xs);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wider);
+	text-transform: uppercase;
+	color: var(--game-accent);
+}
+
+.progress-header__next-title {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--pf-text-base);
+}
+
+.progress-header__finished {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--pf-space-2);
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-xs);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wider);
+	text-transform: uppercase;
+	color: var(--game-accent);
+}
+
+.progress-header__track {
+	height: 3px;
+	background: var(--pf-bg-4);
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.progress-header__fill {
+	height: 100%;
+	background: linear-gradient(90deg, var(--game-accent-soft), var(--game-accent));
+	box-shadow: 0 0 12px var(--game-accent-glow);
+	transform: scaleX(var(--progress));
+	transform-origin: left;
+	transition: transform var(--pf-duration-3) var(--pf-ease-out);
+}
+
+.objective-board {
+	margin-top: var(--pf-space-7);
+}
+
+.objective-board__heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--pf-space-2) var(--pf-space-4);
+	min-height: 32px;
+	margin-bottom: var(--pf-space-4);
+}
+
+.objective-board__title {
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-lg);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wider);
+	text-transform: uppercase;
+	color: var(--pf-text-strong);
+}
+
+.objective-board__hint {
+	font-size: var(--pf-text-base);
+	font-style: italic;
+	color: var(--pf-text-muted);
+}
+
+.objective-board__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: var(--pf-space-3);
+}
+
+.objective-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--pf-space-2);
+	padding: var(--pf-space-4);
+	text-align: left;
+	background: linear-gradient(165deg, var(--pf-bg-2), var(--pf-bg-1));
+	border: 1px solid var(--pf-border);
+	border-radius: var(--pf-radius);
+	cursor: pointer;
+	transition:
+		border-color var(--pf-duration-2) var(--pf-ease),
+		box-shadow var(--pf-duration-2) var(--pf-ease),
+		transform var(--pf-duration-2) var(--pf-ease);
+}
+
+.objective-card:hover {
+	border-color: color-mix(in srgb, var(--questline-color) 50%, var(--pf-border));
+	transform: translateY(-2px);
+}
+
+.objective-card[aria-pressed="true"] {
+	border-color: var(--questline-color);
+	box-shadow:
+		0 0 0 1px var(--questline-color),
+		0 14px 36px -18px var(--questline-color);
+}
+
+.objective-card__sigil {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	color: var(--questline-color);
+	background: color-mix(in srgb, var(--questline-color) 10%, transparent);
+	border: 1px solid color-mix(in srgb, var(--questline-color) 40%, transparent);
+	transition:
+		background var(--pf-duration-3) var(--pf-ease),
+		color var(--pf-duration-3) var(--pf-ease);
+}
+
+.objective-card[data-fulfilled="true"] .objective-card__sigil {
+	color: var(--pf-bg-base);
+	background: var(--questline-color);
+	box-shadow: 0 0 20px color-mix(in srgb, var(--questline-color) 60%, transparent);
+	animation: sigil-kindle 900ms var(--pf-ease-out);
+}
+
+.objective-card__name {
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-base);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wide);
+	color: var(--pf-text-strong);
+}
+
+.objective-card__goal {
+	flex: 1;
+	font-size: 15px;
+	line-height: 1.35;
+	color: var(--pf-text-muted);
+}
+
+.objective-card__meter {
+	display: block;
+	width: 100%;
+	height: 3px;
+	margin-top: var(--pf-space-1);
+	background: var(--pf-bg-4);
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.objective-card__meter-fill {
+	display: block;
+	height: 100%;
+	background: var(--questline-color);
+	transform: scaleX(var(--progress));
+	transform-origin: left;
+	transition: transform var(--pf-duration-3) var(--pf-ease-out);
+}
+
+.objective-card__status {
+	font-family: var(--game-display-font);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wider);
+	text-transform: uppercase;
+	color: var(--pf-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.objective-card[data-fulfilled="true"] .objective-card__status {
+	color: var(--questline-color);
+}
+
+.phase {
+	margin-top: var(--pf-space-8);
+	animation: fade-in var(--pf-duration-3) var(--pf-ease);
+}
+
+.phase__header {
+	display: flex;
+	align-items: center;
+	gap: var(--pf-space-4);
+	padding-bottom: var(--pf-space-3);
+	margin-bottom: var(--pf-space-4);
+	border-bottom: 1px solid var(--pf-border);
+}
+
+.phase__numeral {
+	min-width: 2ch;
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-2xl);
+	font-weight: 600;
+	color: var(--game-accent);
+	text-align: center;
+	transition: text-shadow var(--pf-duration-3) var(--pf-ease);
+}
+
+.phase[data-complete="true"] .phase__numeral {
+	text-shadow: 0 0 18px var(--game-accent-glow);
+}
+
+.phase__heading {
+	flex: 1;
+	min-width: 0;
+}
+
+.phase__title {
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-xl);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wide);
+	color: var(--pf-text-strong);
+	line-height: var(--pf-leading-tight);
+}
+
+.phase__region {
+	font-size: var(--pf-text-base);
+	font-style: italic;
+	color: var(--pf-text-muted);
+}
+
+.phase__count {
+	flex-shrink: 0;
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-sm);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wide);
+	color: var(--pf-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.phase[data-complete="true"] .phase__count {
+	color: var(--game-accent);
+}
+
+.phase__note {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--pf-space-3);
+	margin-bottom: var(--pf-space-4);
+	padding: var(--pf-space-3) var(--pf-space-4);
+	font-size: var(--pf-text-base);
+	font-style: italic;
+	line-height: var(--pf-leading-normal);
+	color: var(--pf-text-strong);
+	background: color-mix(in srgb, var(--game-accent) 8%, transparent);
+	border-left: 2px solid var(--game-accent);
+	border-radius: 0 var(--pf-radius-sm) var(--pf-radius-sm) 0;
+}
+
+.phase__note svg {
+	flex-shrink: 0;
+	margin-top: 4px;
+	color: var(--game-accent);
+}
+
+.phase__steps {
+	display: flex;
+	flex-direction: column;
+	gap: var(--pf-space-2);
+	list-style: none;
+}
+
+.step-card {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--pf-space-4);
+	padding: var(--pf-space-4) var(--pf-space-5);
+	background: var(--pf-bg-2);
+	border: 1px solid var(--pf-border);
+	border-radius: var(--pf-radius);
+	scroll-margin-top: 120px;
+	transition:
+		background var(--pf-duration-3) var(--pf-ease),
+		border-color var(--pf-duration-3) var(--pf-ease),
+		box-shadow var(--pf-duration-3) var(--pf-ease);
+}
+
+.step-card::before {
+	content: "";
+	position: absolute;
+	top: 14px;
+	bottom: 14px;
+	left: -1px;
+	width: 2px;
+	border-radius: 2px;
+	background: var(--game-accent);
+	box-shadow: 0 0 12px var(--game-accent);
+	opacity: 0;
+	transition: opacity var(--pf-duration-3) var(--pf-ease);
+}
+
+.step-card:hover {
+	border-color: var(--pf-border-strong);
+}
+
+.step-card[data-next="true"] {
+	border-color: var(--game-accent-soft);
+	background: linear-gradient(
+		100deg,
+		color-mix(in srgb, var(--game-accent) 7%, var(--pf-bg-2)),
+		var(--pf-bg-2) 55%
+	);
+	box-shadow: 0 16px 40px -28px var(--game-accent);
+}
+
+.step-card[data-next="true"]::before {
+	opacity: 1;
+}
+
+.step-card[data-completed="true"] {
+	background: var(--pf-bg-1);
+}
+
+.step-card__body {
+	min-width: 0;
+}
+
+.step-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--pf-space-1) var(--pf-space-3);
+	margin-bottom: var(--pf-space-1);
+}
+
+.step-card__number {
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-xs);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wider);
+	color: var(--pf-text-dim);
+	font-variant-numeric: tabular-nums;
+}
+
+.questline-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-family: var(--game-display-font);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wider);
+	text-transform: uppercase;
+	color: var(--questline-color);
+}
+
+.questline-tag::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	box-shadow: 0 0 6px currentColor;
+}
+
+.step-card__next-badge {
+	font-family: var(--game-display-font);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: var(--pf-tracking-widest);
+	text-transform: uppercase;
+	color: var(--pf-bg-base);
+	background: var(--game-accent);
+	padding: 2px 8px;
+	border-radius: 2px;
+	animation: badge-glow 2.6s ease-in-out infinite;
+}
+
+.step-card__title {
+	display: block;
+	font-size: clamp(19px, 2.2vw, 21px);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--pf-text-strong);
+	cursor: pointer;
+	text-decoration: line-through transparent;
+	transition:
+		color var(--pf-duration-3) var(--pf-ease),
+		text-decoration-color var(--pf-duration-3) var(--pf-ease);
+}
+
+.step-card[data-completed="true"] .step-card__title {
+	color: var(--pf-text-muted);
+	text-decoration-color: var(--pf-text-dim);
+}
+
+.step-card__location {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 2px;
+	font-size: var(--pf-text-base);
+	color: var(--game-accent);
+	transition: opacity var(--pf-duration-3) var(--pf-ease);
+}
+
+.step-card__location svg {
+	flex-shrink: 0;
+}
+
+.step-card[data-completed="true"] .step-card__location,
+.step-card[data-completed="true"] .questline-tag {
+	opacity: 0.55;
+}
+
+/* Animating grid rows between 1fr and 0fr collapses content of unknown
+   height smoothly, which max-height hacks cannot do without guessing. */
+.step-card__extra {
+	display: grid;
+	grid-template-rows: 1fr;
+	transition:
+		grid-template-rows var(--pf-duration-3) var(--pf-ease),
+		opacity var(--pf-duration-2) var(--pf-ease);
+}
+
+.step-card[data-completed="true"] .step-card__extra {
+	grid-template-rows: 0fr;
+	opacity: 0;
+}
+
+.step-card__extra-inner {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.step-card__detail {
+	margin-top: var(--pf-space-2);
+	font-size: 17px;
+	line-height: var(--pf-leading-relaxed);
+	color: var(--pf-text);
+}
+
+.step-card__warning {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--pf-space-2);
+	margin-top: var(--pf-space-3);
+	padding: var(--pf-space-2) var(--pf-space-3);
+	font-size: var(--pf-text-base);
+	line-height: var(--pf-leading-normal);
+	color: var(--pf-text-strong);
+	background: color-mix(in srgb, var(--pf-danger) 11%, transparent);
+	border: 1px solid color-mix(in srgb, var(--pf-danger) 35%, transparent);
+	border-radius: var(--pf-radius-sm);
+}
+
+.step-card__warning svg {
+	flex-shrink: 0;
+	margin-top: 4px;
+	color: var(--pf-danger);
+}
+
+/* Unlayered rules outrank Tailwind's layered utilities, so the shadcn
+   checkbox can be restyled without !important. */
+.step-card__checkbox[data-slot="checkbox"] {
+	width: 24px;
+	height: 24px;
+	margin-top: 2px;
+	color: var(--pf-bg-base);
+	background: var(--pf-bg-1);
+	border: 1px solid var(--game-accent-soft);
+	border-radius: var(--pf-radius-sm);
+	cursor: pointer;
+	transition:
+		background var(--pf-duration-2) var(--pf-ease),
+		border-color var(--pf-duration-2) var(--pf-ease),
+		box-shadow var(--pf-duration-2) var(--pf-ease);
+}
+
+.step-card__checkbox[data-slot="checkbox"]:hover {
+	border-color: var(--game-accent);
+}
+
+.step-card__checkbox[data-slot="checkbox"][data-state="checked"] {
+	background: var(--game-accent);
+	border-color: var(--game-accent);
+	box-shadow: 0 0 14px var(--game-accent-glow);
+	animation: check-pop 360ms var(--pf-ease-out);
+}
+
+.completion-banner {
+	margin-top: var(--pf-space-8);
+	padding: var(--pf-space-7) var(--pf-space-5);
+	text-align: center;
+	background:
+		radial-gradient(
+			ellipse 70% 90% at 50% 0%,
+			color-mix(in srgb, var(--game-accent) 16%, transparent),
+			transparent 70%
+		),
+		var(--pf-bg-2);
+	border: 1px solid var(--game-accent-soft);
+	border-radius: var(--pf-radius-lg);
+	box-shadow: 0 0 60px -20px var(--game-accent-glow);
+	animation: banner-reveal 1100ms var(--pf-ease-out);
+}
+
+.completion-banner__icon {
+	margin: 0 auto var(--pf-space-3);
+	color: var(--game-accent);
+}
+
+.completion-banner__title {
+	font-family: var(--game-display-font);
+	font-size: var(--pf-text-2xl);
+	font-weight: 600;
+	letter-spacing: var(--pf-tracking-wide);
+	color: var(--game-accent-strong);
+	margin-bottom: var(--pf-space-3);
+}
+
+.completion-banner__text {
+	max-width: 540px;
+	margin: 0 auto;
+	font-style: italic;
+	line-height: var(--pf-leading-relaxed);
+	color: var(--pf-text);
+}
+
+.guide-footer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--pf-space-4);
+	margin-top: var(--pf-space-9);
+	padding-top: var(--pf-space-6);
+	border-top: 1px solid var(--pf-border);
+	text-align: center;
+	font-size: var(--pf-text-base);
+	color: var(--pf-text-muted);
+}
+
+.guide-footer a {
+	color: var(--game-accent);
+	text-underline-offset: 3px;
+}
+
+.guide-footer__disclaimer {
+	font-size: var(--pf-text-sm);
+	color: var(--pf-text-dim);
+}
+
+@media (max-width: 640px) {
+	.step-card {
+		gap: var(--pf-space-3);
+		padding: var(--pf-space-4);
+	}
+
+	.phase__numeral {
+		font-size: var(--pf-text-xl);
+	}
+
+	.phase__title {
+		font-size: var(--pf-text-lg);
+	}
+
+	.progress-header__next {
+		max-width: 64%;
+	}
+}
+
+@keyframes halo-breathe {
+	from {
+		opacity: 0.75;
+		scale: 0.94;
+	}
+	to {
+		opacity: 1;
+		scale: 1.04;
+	}
+}
+
+@keyframes ring-turn {
+	to {
+		rotate: 360deg;
+	}
+}
+
+@keyframes ember-rise {
+	0% {
+		opacity: 0;
+		translate: 0 0;
+	}
+	15% {
+		opacity: 0.85;
+	}
+	80% {
+		opacity: 0.5;
+	}
+	100% {
+		opacity: 0;
+		translate: var(--ember-drift) -68vh;
+	}
+}
+
+@keyframes hero-rise {
+	from {
+		opacity: 0;
+		translate: 0 16px;
+		filter: blur(4px);
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+		filter: blur(0);
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes sigil-kindle {
+	0% {
+		scale: 1;
+		box-shadow: 0 0 0 0 var(--questline-color);
+	}
+	40% {
+		scale: 1.18;
+	}
+	100% {
+		scale: 1;
+		box-shadow: 0 0 20px color-mix(in srgb, var(--questline-color) 60%, transparent);
+	}
+}
+
+@keyframes check-pop {
+	0% {
+		scale: 0.8;
+	}
+	55% {
+		scale: 1.15;
+	}
+	100% {
+		scale: 1;
+	}
+}
+
+@keyframes badge-glow {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 var(--game-accent-glow);
+	}
+	50% {
+		box-shadow: 0 0 12px 2px var(--game-accent-glow);
+	}
+}
+
+@keyframes banner-reveal {
+	from {
+		opacity: 0;
+		translate: 0 20px;
+	}
+	to {
+		opacity: 1;
+		translate: 0 0;
+	}
+}

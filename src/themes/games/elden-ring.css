@@ -1,0 +1,58 @@
+/* Elden Ring: Erdtree gold over warm darkness. Each questline owns a color
+   tied to its story (Melina's ember, Hyetta's frenzy, Millicent's rot, Fia's
+   deathly violet, the Dung Eater's bile) so tags read at a glance. */
+
+[data-game-theme="elden-ring"] {
+	--pf-bg-base: #0b0a08;
+	--pf-bg-1: #100e0b;
+	--pf-bg-2: #17140f;
+	--pf-bg-3: #1f1b14;
+	--pf-bg-4: #29231a;
+
+	--pf-border: #2c261c;
+	--pf-border-strong: #463b29;
+
+	--pf-text-strong: #f4ead6;
+	--pf-text: #d9cdb5;
+	--pf-text-muted: #a3967d;
+	--pf-text-dim: #6f6553;
+
+	--pf-danger: #d9775e;
+
+	--game-accent: #d8b26a;
+	--game-accent-soft: #6b5531;
+	--game-accent-strong: #f6e6bf;
+	--game-accent-glow: rgba(216, 178, 106, 0.28);
+
+	--game-display-font: "Cinzel", Georgia, serif;
+	--game-body-font: "EB Garamond", Georgia, serif;
+
+	--game-hero-halo-core: rgba(244, 205, 128, 0.42);
+	--game-hero-halo-mid: rgba(216, 160, 74, 0.12);
+
+	--questline-melina: #e48d56;
+	--questline-hyetta: #ecd04f;
+	--questline-millicent: #d9645a;
+	--questline-fia: #a29fe6;
+	--questline-dung-eater: #9cb064;
+}
+
+[data-game-theme="elden-ring"] [data-questline="melina"] {
+	--questline-color: var(--questline-melina);
+}
+
+[data-game-theme="elden-ring"] [data-questline="hyetta"] {
+	--questline-color: var(--questline-hyetta);
+}
+
+[data-game-theme="elden-ring"] [data-questline="millicent"] {
+	--questline-color: var(--questline-millicent);
+}
+
+[data-game-theme="elden-ring"] [data-questline="fia"] {
+	--questline-color: var(--questline-fia);
+}
+
+[data-game-theme="elden-ring"] [data-questline="dung-eater"] {
+	--questline-color: var(--questline-dung-eater);
+}
