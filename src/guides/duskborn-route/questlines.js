@@ -1,4 +1,5 @@
-import { Eye, Flame, Flower2, Moon, Skull } from "lucide-react";
+import { ITEMS } from "@/games/elden-ring/items";
+import { PORTRAITS } from "@/games/elden-ring/portraits";
 
 export const QUESTLINE_ID = {
 	MELINA: "melina",
@@ -13,30 +14,35 @@ export const QUESTLINES = [
 		id: QUESTLINE_ID.MELINA,
 		name: "Melina",
 		objective: "Spare her from the Forge",
-		icon: Flame,
+		portrait: PORTRAITS.MELINA,
+		emblem: ITEMS.SPECTRAL_STEED_WHISTLE,
 	},
 	{
 		id: QUESTLINE_ID.HYETTA,
 		name: "Hyetta",
 		objective: "Inherit the Frenzied Flame",
-		icon: Eye,
+		portrait: PORTRAITS.HYETTA,
+		emblem: ITEMS.SHABRIRI_GRAPE,
 	},
 	{
 		id: QUESTLINE_ID.MILLICENT,
 		name: "Millicent",
 		objective: "Quell the flame with Miquella's Needle",
-		icon: Flower2,
+		portrait: PORTRAITS.MILLICENT,
+		emblem: ITEMS.UNALLOYED_GOLD_NEEDLE_RESTORED,
 	},
 	{
 		id: QUESTLINE_ID.FIA,
 		name: "Fia",
 		objective: "Restore Death to the Lands Between",
-		icon: Moon,
+		portrait: PORTRAITS.FIA,
+		emblem: ITEMS.MENDING_RUNE_OF_THE_DEATH_PRINCE,
 	},
 	{
 		id: QUESTLINE_ID.DUNG_EATER,
 		name: "Dung Eater",
 		objective: "End his curse for good",
-		icon: Skull,
+		portrait: PORTRAITS.DUNG_EATER,
+		emblem: ITEMS.SEEDBED_CURSE,
 	},
 ];

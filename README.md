@@ -30,6 +30,16 @@ bun run deploy   # publish dist/ to GitHub Pages
 2. Register it in `src/guides/registry.js`.
 3. If it covers a new game, add a theme at `src/themes/games/<game-id>.css`, import it in `src/index.css` and set the guide's `themeId`.
 
+## Images
+
+Character portraits and item icons belong to the game, not to a guide, so every guide of that game can share them:
+
+- `src/games/elden-ring/assets/characters/`: square portraits, 480 px WebP.
+- `src/games/elden-ring/assets/items/`: item icons, 112 px WebP with transparency.
+- `src/games/elden-ring/items.js` and `portraits.js`: the catalogs guides import from.
+
+Steps reference an item with `item: ITEMS.<NAME>`, and questlines set a `portrait` and an `emblem`.
+
 ## Sources
 
-Questline steps were researched on the [Fextralife Elden Ring Wiki](https://eldenring.wiki.fextralife.com/) and cross-checked on the [Elden Ring Wiki (wiki.gg)](https://eldenring.wiki.gg/).
+Questline steps were researched on the [Fextralife Elden Ring Wiki](https://eldenring.wiki.fextralife.com/) and cross-checked on the [Elden Ring Wiki (wiki.gg)](https://eldenring.wiki.gg/), which also supplied the character and item images. Elden Ring and its artwork belong to FromSoftware and Bandai Namco.

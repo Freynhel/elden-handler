@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Sparkles } from "lucide-react";
 import { useStoredSet } from "@/hooks/useStoredSet";
 import { ProgressHeader } from "./ProgressHeader";
 import { ObjectiveBoard } from "./ObjectiveBoard";
@@ -111,7 +110,13 @@ export function QuestGuide({ guide }) {
 
 			{isGuideComplete && (
 				<section className="completion-banner" aria-live="polite">
-					<Sparkles size={28} className="completion-banner__icon" aria-hidden="true" />
+					<img
+						src={guide.completion.emblem.image}
+						alt=""
+						width="112"
+						height="112"
+						className="completion-banner__emblem"
+					/>
 					<h2 className="completion-banner__title">{guide.completion.title}</h2>
 					<p className="completion-banner__text">{guide.completion.text}</p>
 				</section>

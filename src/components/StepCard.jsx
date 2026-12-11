@@ -54,6 +54,19 @@ function StepCardComponent({ step, stepNumber, questlinesById, isCompleted, isNe
 					</div>
 				)}
 			</div>
+
+			{step.item && (
+				<span className="step-card__item" title={step.item.name}>
+					<img
+						src={step.item.image}
+						alt={step.item.name}
+						width="112"
+						height="112"
+						loading="lazy"
+						decoding="async"
+					/>
+				</span>
+			)}
 		</li>
 	);
 }

@@ -22,7 +22,6 @@ export function ObjectiveBoard({
 
 			<div className="objective-board__grid">
 				{questlineProgress.map((questline) => {
-					const QuestlineIcon = questline.icon;
 					const isFulfilled = questline.completedCount === questline.totalCount;
 					const progressRatio = questline.completedCount / questline.totalCount;
 
@@ -34,23 +33,29 @@ export function ObjectiveBoard({
 							data-questline={questline.id}
 							data-fulfilled={isFulfilled}
 							aria-pressed={activeQuestlineId === questline.id}
+							style={{ "--progress": progressRatio }}
 							onClick={() => onToggleQuestline(questline.id)}
 						>
-							<span className="objective-card__sigil">
-								<QuestlineIcon size={19} aria-hidden="true" />
+							<span className="objective-card__portrait">
+								<img src={questline.portrait} alt="" width="480" height="480" decoding="async" />
 							</span>
-							<span className="objective-card__name">{questline.name}</span>
-							<span className="objective-card__goal">{questline.objective}</span>
-							<span className="objective-card__meter" aria-hidden="true">
-								<span
-									className="objective-card__meter-fill"
-									style={{ "--progress": progressRatio }}
-								/>
-							</span>
-							<span className="objective-card__status">
-								{isFulfilled
-									? "Fulfilled"
-									: `${questline.completedCount} / ${questline.totalCount} steps`}
+
+							<span className="objective-card__body">
+								<span className="objective-card__heading">
+									<span className="objective-card__sigil" title={questline.emblem.name}>
+										<img src={questline.emblem.image} alt="" width="112" height="112" />
+									</span>
+									<span className="objective-card__name">{questline.name}</span>
+								</span>
+								<span className="objective-card__goal">{questline.objective}</span>
+								<span className="objective-card__meter" aria-hidden="true">
+									<span className="objective-card__meter-fill" />
+								</span>
+								<span className="objective-card__status">
+									{isFulfilled
+										? "Fulfilled"
+										: `${questline.completedCount} / ${questline.totalCount} steps`}
+								</span>
 							</span>
 						</button>
 					);

@@ -1,3 +1,4 @@
+import { ITEMS } from "@/games/elden-ring/items";
 import { QUESTLINES } from "./questlines";
 import { PHASES } from "./phases";
 
@@ -20,6 +21,7 @@ export const duskbornRouteGuide = {
 	completion: {
 		title: "Age of the Duskborn",
 		text: "Melina lives, the flame sleeps, the Dung Eater's curse is ended and Fia rests in peace. Death walks the Lands Between once more.",
+		emblem: ITEMS.MENDING_RUNE_OF_THE_DEATH_PRINCE,
 	},
 
 	sources: [

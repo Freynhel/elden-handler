@@ -33,7 +33,8 @@ export function GuideFooter({ sources, hasProgress, onResetProgress }) {
 			</button>
 
 			<p className="guide-footer__disclaimer">
-				Fan-made guide. Elden Ring belongs to FromSoftware and Bandai Namco.
+				Fan-made guide. Elden Ring and all of its artwork belong to FromSoftware and Bandai
+				Namco. Character and item images courtesy of the Elden Ring Wiki (wiki.gg).
 			</p>
 		</footer>
 	);

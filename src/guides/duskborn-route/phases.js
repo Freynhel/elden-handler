@@ -1,3 +1,4 @@
+import { ITEMS } from "@/games/elden-ring/items";
 import { QUESTLINE_ID } from "./questlines";
 
 const { MELINA, HYETTA, MILLICENT, FIA, DUNG_EATER } = QUESTLINE_ID;
@@ -16,6 +17,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Accept Fia's embrace",
 				location: "Roundtable Hold",
+				item: ITEMS.BALDACHINS_BLESSING,
 				detail: "Let her hold you to receive Baldachin's Blessing. This opens her questline.",
 			},
 			{
@@ -23,6 +25,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Take Irina's letter",
 				location: "Weeping Peninsula, past the Bridge of Sacrifice",
+				item: ITEMS.IRINAS_LETTER,
 				detail: "Hyetta only appears once you have met Irina.",
 				warning: "Never attack Irina: killing her stops Hyetta from appearing.",
 			},
@@ -31,6 +34,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Deliver the letter to Edgar and defeat the Leonine Misbegotten",
 				location: "Castle Morne",
+				item: ITEMS.IRINAS_LETTER,
 				detail: "Afterwards, visit Irina's body where you first met her. Hyetta's second location depends on it.",
 			},
 			{
@@ -38,6 +42,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Collect Shabriri Grape 1 of 3",
 				location: "Stormveil Castle, past Godrick's throne room",
+				item: ITEMS.SHABRIRI_GRAPE,
 				detail: "It lies beside the Grape Spirit, a harmless ghost.",
 			},
 		],
@@ -52,6 +57,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Give Hyetta her first grape",
 				location: "Lake-Facing Cliffs grace",
+				item: ITEMS.SHABRIRI_GRAPE,
 				detail: "She rewards you with the As You Wish gesture. If she is missing, rest at the grace instead of only warping there.",
 			},
 			{
@@ -59,6 +65,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Collect Shabriri Grape 2 of 3",
 				location: "Purified Ruins, lower level",
+				item: ITEMS.SHABRIRI_GRAPE,
 				detail: "Break the wooden planks blocking the way down.",
 			},
 			{
@@ -66,12 +73,14 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Give Hyetta her second grape",
 				location: "West edge of the Purified Ruins, overlooking the lake",
+				item: ITEMS.SHABRIRI_GRAPE,
 			},
 			{
 				id: "grape-edgar",
 				questlineIds: [HYETTA],
 				title: "Defeat Edgar the Revenger",
 				location: "Revenger's Shack, western Liurnia",
+				item: ITEMS.SHABRIRI_GRAPE,
 				detail: "He invades near the shack and drops Shabriri Grape 3 of 3.",
 			},
 			{
@@ -79,6 +88,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Give Hyetta the third grape and tell her the truth",
 				location: "North of the Gate Town Bridge grace",
+				item: ITEMS.SHABRIRI_GRAPE,
 				detail: "Then reload the area and exhaust her dialogue so she moves on.",
 				warning: "Admit the grapes are eyes. Any other answer stalls her quest.",
 			},
@@ -87,6 +97,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Defeat Festering Fingerprint Vyke",
 				location: "North-east Liurnia, path up to the Church of Inhibition",
+				item: ITEMS.FINGERPRINT_GRAPE,
 				detail: "He invades on the way up and drops the Fingerprint Grape.",
 			},
 			{
@@ -94,6 +105,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Give Hyetta the Fingerprint Grape",
 				location: "Bellum Church",
+				item: ITEMS.FINGERPRINT_GRAPE,
 				detail: "She leaves for the depths beneath the capital. You will meet her there again.",
 			},
 			{
@@ -122,6 +134,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Defeat Commander O'Neil",
 				location: "Swamp of Aeonia",
+				item: ITEMS.UNALLOYED_GOLD_NEEDLE_SNAPPED,
 				detail: "He drops the broken Unalloyed Gold Needle.",
 			},
 			{
@@ -129,6 +142,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Have Gowry mend the needle",
 				location: "Gowry's Shack",
+				item: ITEMS.UNALLOYED_GOLD_NEEDLE_REPAIRED,
 				detail: "Hand it over, rest at any grace, then talk to him again. He also shares Sellia's Secret.",
 			},
 			{
@@ -136,6 +150,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Give Millicent the needle",
 				location: "Church of the Plague, above Sellia",
+				item: ITEMS.PROSTHESIS_WEARER_HEIRLOOM,
 				detail: "Light Sellia's three braziers to open the way. Rest nearby, then talk to her for the Prosthesis-Wearer Heirloom.",
 			},
 			{
@@ -150,6 +165,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Receive the Weathered Dagger",
 				location: "Roundtable Hold",
+				item: ITEMS.WEATHERED_DAGGER,
 				detail: "Once the Radahn Festival has begun at Redmane Castle, accept Fia's embrace again.",
 				warning: "Do this before you reach Crumbling Farum Azula.",
 			},
@@ -158,6 +174,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Give the Weathered Dagger to D",
 				location: "Roundtable Hold",
+				item: ITEMS.TWINNED_SET,
 				detail: "Reload: D lies dead in a newly opened room near Hewg. Loot the Twinned Set and D's Bell Bearing.",
 				warning: "Keep the Twinned Set. Never give it to D's twin brother.",
 			},
@@ -166,6 +183,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Defeat Starscourge Radahn",
 				location: "Wailing Dunes, Redmane Castle",
+				item: ITEMS.REMEMBRANCE_OF_THE_STARSCOURGE,
 				detail: "His fallen star opens the way to Nokron, Eternal City.",
 			},
 		],
@@ -180,6 +198,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Bring Ranni the Fingerslayer Blade",
 				location: "Nokron, Night's Sacred Ground",
+				item: ITEMS.FINGERSLAYER_BLADE,
 				detail: "Take it from the chest beneath the great skeleton and hand it to Ranni at her Rise. She gives you the Carian Inverted Statue.",
 			},
 			{
@@ -187,6 +206,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Claim the Cursemark of Death",
 				location: "Divine Tower of Liurnia",
+				item: ITEMS.CURSEMARK_OF_DEATH,
 				detail: "Place the statue in the Carian Study Hall to invert it, cross the bridge past the Godskin Noble and loot the body at the top of the tower.",
 			},
 			{
@@ -202,6 +222,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Give Fia the Cursemark of Death",
 				location: "Prince of Death's Throne",
+				item: ITEMS.CURSEMARK_OF_DEATH,
 				detail: "She grants Radiant Baldachin's Blessing. Exhaust her dialogue, then reload.",
 			},
 			{
@@ -209,6 +230,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Defeat Lichdragon Fortissax",
 				location: "Prince of Death's Throne",
+				item: ITEMS.REMEMBRANCE_OF_THE_LICHDRAGON,
 				detail: "Interact with the sleeping Fia and choose Enter the Deathbed Dream.",
 			},
 			{
@@ -216,6 +238,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Take the Mending Rune of the Death-Prince",
 				location: "Fia's body, Prince of Death's Throne",
+				item: ITEMS.MENDING_RUNE_OF_THE_DEATH_PRINCE,
 				detail: "With the Twinned Set kept from D's twin, Fia is left to rest in peace.",
 			},
 		],
@@ -230,6 +253,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Give Millicent the Valkyrie's Prosthesis",
 				location: "Erdtree-Gazing Hill",
+				item: ITEMS.VALKYRIES_PROSTHESIS,
 				detail: "It sits in a chest in The Shaded Castle, in a north-west room guarded by a Cleanrot Knight.",
 			},
 			{
@@ -251,6 +275,7 @@ export const PHASES = [
 				questlineIds: [DUNG_EATER],
 				title: "Find a Seedbed Curse",
 				location: "East Capital Rampart",
+				item: ITEMS.SEEDBED_CURSE,
 				detail: "Past the first lift, on a corpse on the top floor of the building with the cracked ceiling.",
 			},
 			{
@@ -258,6 +283,7 @@ export const PHASES = [
 				questlineIds: [DUNG_EATER],
 				title: "Show the Dung Eater the curse",
 				location: "Roundtable Hold",
+				item: ITEMS.SEWER_GAOL_KEY,
 				detail: "His room opens once you have reached Altus Plateau. He gives you the Sewer-Gaol Key.",
 			},
 			{
@@ -279,6 +305,7 @@ export const PHASES = [
 				questlineIds: [DUNG_EATER],
 				title: "Kill the Dung Eater in his cell",
 				location: "Subterranean Shunning-Grounds, Sewer-Gaol",
+				item: ITEMS.OMEN_SET,
 				detail: "His body is now bound to a chair. Slay him to end his curse for good and claim the Omen Set.",
 				warning: "Give him no more Seedbed Curses: five would complete his Mending Rune instead.",
 			},
@@ -287,6 +314,7 @@ export const PHASES = [
 				questlineIds: [MELINA],
 				title: "Defeat Morgott and rest at the Elden Throne",
 				location: "Leyndell, Elden Throne grace",
+				item: ITEMS.REMEMBRANCE_OF_THE_OMEN_KING,
 				detail: "Melina reveals the road to the Forge of the Giants. She is still at your side.",
 			},
 		],
@@ -317,6 +345,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Reach Miquella's Haligtree",
 				location: "Consecrated Snowfield, Ordina, Liturgical Town",
+				item: ITEMS.HALIGTREE_SECRET_MEDALLION,
 				detail: "Join both Haligtree Secret Medallion halves (Albus in the Village of the Albinaurics, Commander Niall at Castle Sol), ride the Grand Lift of Rold, then light Ordina's four candelabras.",
 			},
 			{
@@ -338,6 +367,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Answer Millicent's gold summon sign",
 				location: "Elphael, hill by the lake",
+				item: ITEMS.ROTTEN_WINGED_SWORD_INSIGNIA,
 				detail: "Help her defeat her sisters and earn the Rotten Winged Sword Insignia.",
 				warning: "Do not touch the red sign: betraying her forfeits the needle.",
 			},
@@ -346,6 +376,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Collect the Unalloyed Gold Needle",
 				location: "Elphael, rot pool near her sign",
+				item: ITEMS.UNALLOYED_GOLD_NEEDLE_RESTORED,
 				detail: "Hear her final words, reload, and pick the needle up from the ground.",
 				warning: "Do not attack her.",
 			},
@@ -354,12 +385,14 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Defeat Malenia, Blade of Miquella",
 				location: "Haligtree Roots",
+				item: ITEMS.REMEMBRANCE_OF_THE_ROT_GODDESS,
 			},
 			{
 				id: "miquella-needle",
 				questlineIds: [MILLICENT],
 				title: "Obtain Miquella's Needle",
 				location: "Malenia's arena",
+				item: ITEMS.MIQUELLAS_NEEDLE,
 				detail: "Reload after the fight and use the Unalloyed Gold Needle on the flower in the arena.",
 			},
 		],
@@ -390,6 +423,7 @@ export const PHASES = [
 				questlineIds: [HYETTA],
 				title: "Grant Hyetta's final wish",
 				location: "Frenzied Flame Proscription",
+				item: ITEMS.FRENZIED_FLAME_SEAL,
 				detail: "Exhaust her dialogue and rest your hand upon her. Collect the Frenzied Flame Seal and five Frenzyflame Stones.",
 			},
 			{
@@ -404,6 +438,7 @@ export const PHASES = [
 				questlineIds: [MELINA, HYETTA],
 				title: "Defeat the Fire Giant and burn the Erdtree",
 				location: "Forge of the Giants",
+				item: ITEMS.REMEMBRANCE_OF_THE_FIRE_GIANT,
 				detail: "Melina never arrives: the Frenzied Flame sets the tree ablaze in her place.",
 			},
 		],
@@ -418,6 +453,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Defeat Dragonlord Placidusax",
 				location: "Crumbling Farum Azula",
+				item: ITEMS.REMEMBRANCE_OF_THE_DRAGONLORD,
 				detail: "From Beside the Great Bridge, ride the lift down into the church, exit, drop onto the platform below the trees and lie down in the empty stone cubby.",
 			},
 			{
@@ -425,6 +461,7 @@ export const PHASES = [
 				questlineIds: [MILLICENT],
 				title: "Use Miquella's Needle in his arena",
 				location: "Dragonlord Placidusax's arena",
+				item: ITEMS.MIQUELLAS_NEEDLE,
 				detail: "The Frenzied Flame is quelled for good and every other ending opens again.",
 			},
 			{
@@ -432,6 +469,7 @@ export const PHASES = [
 				questlineIds: [FIA],
 				title: "Choose the Age of the Duskborn",
 				location: "Fractured Marika, after the final boss",
+				item: ITEMS.MENDING_RUNE_OF_THE_DEATH_PRINCE,
 				detail: "Touch Marika and use the Mending Rune of the Death-Prince. Death returns to the Lands Between.",
 			},
 		],
